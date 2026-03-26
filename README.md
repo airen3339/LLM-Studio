@@ -362,6 +362,6 @@ MIT
 ---
 
 <p align="center">
-  <sub>Built with ❤️ using Electron + Flutter</sub><br/>
+  <sub>Built with ❤️ using Python + FastAPI + Gradio + HuggingFace Transformers</sub><br/>
   <sub>Copyright © 2025-2026 <a href="http://www.net188.net">Net188</a>. All rights reserved.</sub>
 </p>
