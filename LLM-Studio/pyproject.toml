@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "llm-studio"
+version = "1.0.0"
+description = "Cross-platform LLM download, run, and fine-tune studio"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.scripts]
+llm-studio = "llm_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

@@ -1,0 +1,121 @@
+# LLM Studio Configuration
+
+# Default model storage directory (relative to project root)
+models_dir: "./models"
+
+# Fine-tuned model output directory
+finetune_output_dir: "./finetuned_models"
+
+# Dataset storage directory
+datasets_dir: "./datasets"
+
+# Default inference settings
+inference:
+  max_tokens: 2048
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  repeat_penalty: 1.1
+  context_length: 4096
+
+# RAG (Retrieval-Augmented Generation) settings
+rag:
+  embedding_model: "BAAI/bge-small-zh-v1.5"
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 5
+  system_template: |
+    你是一个智能助手。请根据以下参考资料回答用户的问题。
+    如果参考资料中没有相关信息，请根据你的知识回答并说明。
+
+    参考资料:
+    {context}
+
+    用户问题: {question}
+
+# API server settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+
+# API authentication (X-User-ID + X-API-Key headers)
+# Set enabled: true to enforce authentication
+# Users are managed via the admin dashboard at /admin
+auth:
+  enabled: true
+
+# Vision model registry
+vision_model_registry:
+  - name: "Qwen2-VL-2B-Instruct"
+    repo_id: "Qwen/Qwen2-VL-2B-Instruct"
+    type: "transformers"
+    size: "4.5GB"
+    description: "Qwen2 Vision-Language 2B - 图文理解模型"
+
+  - name: "Qwen2-VL-7B-Instruct"
+    repo_id: "Qwen/Qwen2-VL-7B-Instruct"
+    type: "transformers"
+    size: "16GB"
+    description: "Qwen2 Vision-Language 7B - 强大的图文理解模型"
+
+# Default fine-tune settings
+finetune:
+  method: "lora"          # lora, qlora
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  learning_rate: 0.0002
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  warmup_ratio: 0.03
+  max_seq_length: 512
+  save_steps: 100
+  logging_steps: 10
+  fp16: true
+
+# Popular models registry (for quick download)
+model_registry:
+  - name: "Qwen2.5-1.5B-Instruct"
+    repo_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    type: "transformers"
+    size: "3GB"
+    description: "Qwen2.5 1.5B Instruct - lightweight Chinese/English model"
+
+  - name: "Qwen2.5-7B-Instruct"
+    repo_id: "Qwen/Qwen2.5-7B-Instruct"
+    type: "transformers"
+    size: "15GB"
+    description: "Qwen2.5 7B Instruct - strong Chinese/English model"
+
+  - name: "Llama-3.1-8B-Instruct"
+    repo_id: "meta-llama/Llama-3.1-8B-Instruct"
+    type: "transformers"
+    size: "16GB"
+    description: "Meta Llama 3.1 8B Instruct"
+
+  - name: "Mistral-7B-Instruct-v0.3"
+    repo_id: "mistralai/Mistral-7B-Instruct-v0.3"
+    type: "transformers"
+    size: "15GB"
+    description: "Mistral 7B Instruct v0.3"
+
+  - name: "Phi-3-mini-4k-instruct"
+    repo_id: "microsoft/Phi-3-mini-4k-instruct"
+    type: "transformers"
+    size: "7.6GB"
+    description: "Microsoft Phi-3 Mini 4K - compact but powerful"
+
+  - name: "Qwen2.5-1.5B-Instruct-GGUF"
+    repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+    type: "gguf"
+    filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    size: "1GB"
+    description: "Qwen2.5 1.5B GGUF Q4_K_M quantized"
+
+  - name: "Llama-3.1-8B-Instruct-GGUF"
+    repo_id: "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF"
+    type: "gguf"
+    filename: "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+    size: "4.9GB"
+    description: "Llama 3.1 8B GGUF Q4_K_M quantized"
